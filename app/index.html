@@ -1,0 +1,96 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KaziAI — AI career coach for SA youth (demo)</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:oklch(20% .035 160);--card:oklch(25% .04 160);--muted:oklch(28% .04 160);--fg:oklch(96% .02 85);--mf:oklch(75% .03 100);--gold:oklch(80% .15 75);--clay:oklch(65% .16 40);--stage:oklch(12% .02 160);--bd:oklch(96% .02 85/.14)}
+*{box-sizing:border-box}body{margin:0;background:var(--stage);color:var(--fg);font-family:'Instrument Sans',sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;margin:.2em 0}
+.wrap{max-width:1100px;margin:auto}
+nav{display:flex;gap:6px;padding:10px 14px;position:sticky;top:0;background:var(--stage);z-index:5;border-bottom:1px solid var(--bd);align-items:center}
+nav b{font-family:'Bricolage Grotesque';font-size:20px;margin-right:auto}nav b span{color:var(--gold)}
+nav button,.btn{background:var(--muted);color:var(--fg);border:1px solid var(--bd);border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer}
+nav button.on,.btn.p{background:var(--gold);color:oklch(18% .03 160);font-weight:600;border-color:transparent}
+.demo{background:var(--clay);color:#fff;font-size:12px;text-align:center;padding:4px}
+section{display:none}section.on{display:block}
+.hero{position:relative;min-height:78vh;display:flex;align-items:flex-end;background:linear-gradient(to top,var(--bg) 10%,transparent 70%),url(hero.jpg) center/cover}
+.hero div{padding:28px 20px;max-width:640px}.hero h1{font-size:clamp(34px,7vw,64px);line-height:1}.hero h1 em{color:var(--gold);font-style:normal}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;padding:20px}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px}.c .n{font-family:'Bricolage Grotesque';font-size:32px;color:var(--gold)}
+.lang{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.phone{max-width:430px;margin:16px auto;background:#0b141a;border-radius:22px;overflow:hidden;border:1px solid var(--bd);display:flex;flex-direction:column;height:calc(100vh - 130px);min-height:520px}
+.ph{background:#1f2c34;padding:10px 14px;display:flex;gap:10px;align-items:center}.av{width:36px;height:36px;border-radius:50%;background:var(--gold);color:#1a2a22;display:grid;place-items:center;font-weight:800}
+.ph small{color:var(--mf);display:block}
+#msgs{flex:1;overflow-y:auto;padding:12px;background:#0b141a}
+.m{max-width:82%;padding:8px 10px;border-radius:10px;margin:5px 0;white-space:pre-wrap;font-size:15px;line-height:1.35}
+.bot{background:#202c33}.me{background:#005c4b;margin-left:auto}
+.job{background:#1a262d;border-left:3px solid var(--gold);padding:6px 8px;margin-top:6px;border-radius:6px}
+.tag{font-size:11px;background:var(--clay);color:#fff;border-radius:4px;padding:1px 5px}
+#quick{display:flex;gap:6px;overflow-x:auto;padding:8px;background:#0b141a}#quick button{white-space:nowrap;background:#1f2c34;color:#7fe0c8;border:1px solid #2a3942;border-radius:16px;padding:6px 10px;font:inherit;font-size:14px;cursor:pointer}
+.in{display:flex;gap:6px;padding:8px;background:#1f2c34}.in input{flex:1;background:#2a3942;border:0;border-radius:20px;padding:10px 14px;color:var(--fg);font:inherit}
+.in button{width:42px;height:42px;border-radius:50%;border:0;background:#00a884;color:#fff;font-size:18px;cursor:pointer}
+.bar{height:10px;background:var(--muted);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
+table{width:100%;border-collapse:collapse}td{padding:6px 4px;border-bottom:1px solid var(--bd)}
+.ch{display:flex;align-items:flex-end;gap:6px;height:140px}.ch div{flex:1;background:var(--clay);border-radius:4px 4px 0 0;position:relative}.ch div span{position:absolute;bottom:-18px;width:100%;text-align:center;font-size:11px;color:var(--mf)}
+@media(max-width:480px){nav{gap:4px;padding:10px}nav b{font-size:18px}nav button{padding:7px 10px;font-size:14px}nav a{font-size:14px}}
+</style></head><body>
+<div class="demo">PROTOTYPE DEMO — scripted coach, sample jobs and example data only</div>
+<nav><b>Kazi<span>AI</span></b><button data-v="home" class="on">Home</button><button data-v="chat">Coach</button><button data-v="dash">Dashboard</button><a href="../" style="margin-left:8px;color:var(--gold);font-weight:600;text-decoration:none;white-space:nowrap">Deck →</a></nav>
+<section id="home" class="on">
+<div class="hero"><div><h1>Your next job, <em>in your language.</em></h1>
+<p style="color:var(--mf);font-size:18px">KaziAI is an AI career coach on WhatsApp, voice notes and SMS — helping young South Africans build a CV, find real work and prepare for interviews.</p>
+<p>Choose your language to start:</p><div class="lang" id="langs"></div></div></div>
+<div class="wrap grid">
+<div class="c"><h3>💬 WhatsApp-first</h3><p>Works on the app young people already use. Low data.</p></div>
+<div class="c"><h3>🎙️ Voice notes</h3><p>Speak instead of type — great for low literacy or small screens.</p></div>
+<div class="c"><h3>📱 SMS fallback</h3><p>No smartphone? No data? KaziAI still works via SMS.</p></div>
+<div class="c"><h3>🌍 5 languages</h3><p>English, isiZulu, isiXhosa, Sepedi and siSwati — more African languages to follow.</p></div>
+</div></section>
+<section id="chat"><div class="phone"><div class="ph"><div class="av">K</div><div><b>KaziAI Coach</b><small id="sub">online · English</small></div></div>
+<div id="msgs"></div><div id="quick"></div>
+<form class="in" id="f"><input id="t" placeholder="Type a message" autocomplete="off"><button title="Voice note (demo)" type="button" id="mic">🎙️</button><button>➤</button></form></div></section>
+<section id="dash"><div class="wrap" style="padding:20px">
+<h2>Partner &amp; funder dashboard</h2><p><span class="tag">DEMO DATA</span> <span style="color:var(--mf)">Illustrative figures for the prototype only — not real results.</span></p>
+<div class="grid" style="padding:10px 0">
+<div class="c"><div class="n">12,480</div>Young people coached</div><div class="c"><div class="n">3,215</div>CVs created</div>
+<div class="c"><div class="n">1,042</div>Interviews secured</div><div class="c"><div class="n">418</div>Jobs / learnerships started</div></div>
+<div class="grid" style="padding:0">
+<div class="c"><h3>Users by language</h3><table id="lt"></table></div>
+<div class="c"><h3>Placements per month</h3><div class="ch" id="ch"></div><br></div>
+<div class="c"><h3>Channel mix</h3><table><tr><td>WhatsApp</td><td>71%</td></tr><tr><td>Voice notes</td><td>18%</td></tr><tr><td>SMS</td><td>11%</td></tr></table><p style="color:var(--mf)">Avg cost per placement: <b style="color:var(--gold)">R640</b> (demo)</p></div>
+<div class="c"><h3>Top provinces</h3><table><tr><td>Gauteng</td><td>38%</td></tr><tr><td>KwaZulu-Natal</td><td>24%</td></tr><tr><td>Eastern Cape</td><td>17%</td></tr><tr><td>Limpopo</td><td>12%</td></tr></table></div>
+</div></div></section>
+<script>
+const L={en:{n:'English',hi:"Hi! 👋 I'm KaziAI, your career coach. Let's find you work. What's your name?",age:n=>`Nice to meet you, ${n}! How old are you?`,loc:'Which town or area do you live in?',edu:'What is your highest education?',sk:'What skills or experience do you have? (e.g. retail, driving, cleaning, computers, childcare)',done:'Great, your profile is saved ✅ What would you like to do?',menu:['🔎 Job matches','📄 CV tips','🎤 Interview prep','🔄 Start over'],jobs:'Here are jobs matching your profile (SAMPLE JOBS — demo only):',cv:"CV tips:\n1. Put your name, phone and area at the top.\n2. Add a 2-line summary: who you are + what work you want.\n3. List skills first if you have little experience.\n4. Include volunteering, church, sport, informal work — it counts!\n5. Keep it to 1–2 pages, no ID number or photo needed.\nWant me to build your CV? (coming soon)",iv:"Interview prep 🎤\nQ: Tell me about yourself.\nTip: 30 seconds — your name, area, skills and why you want THIS job.\n\nQ: Why should we hire you?\nTip: Give one real example of being reliable.\n\nArrive 15 min early, bring copies of your ID, CV and certificates. Reply 'practice' to rehearse.",pr:"Practice: 'Tell me about yourself.' Send your answer as text or a voice note and I'll give feedback.",fb:"👍 Good answer! Tip: add one example — e.g. 'I helped at my aunt's spaza shop for 2 years, handling cash.' Strong finish!",vn:'🎙️ Voice note received (0:12) — transcribed in the demo.',edus:['Grade 10/11','Matric','Certificate/TVET','Degree'],eh:"I'm a demo coach, so tap one of the buttons below 🙂"},
+zu:{n:'isiZulu',hi:'Sawubona! 👋 NginguKaziAI, umqeqeshi wakho womsebenzi. Masikutholele umsebenzi. Ubani igama lakho?',age:n=>`Ngiyajabula ukukwazi, ${n}! Uneminyaka emingaki?`,loc:'Uhlala kuyiphi idolobha noma indawo?',edu:'Imfundo yakho ephezulu iyini?',sk:'Unamakhono noma ulwazi luni? (isib. ukuthengisa, ukushayela, ukuhlanza, amakhompyutha)',done:'Kuhle, iphrofayela yakho igciniwe ✅ Ufuna ukwenzani?',menu:['🔎 Imisebenzi','📄 Amathiphu e-CV','🎤 Ukulungiselela inhlolokhono','🔄 Qala kabusha'],jobs:'Nansi imisebenzi efanele wena (IZIBONELO ZEMISEBENZI — idemo kuphela):',cv:'Amathiphu e-CV:\n1. Faka igama, ucingo nendawo phezulu.\n2. Bhala imigqa emi-2 ngawe nomsebenzi owufunayo.\n3. Faka amakhono kuqala.\n4. Ukuvolontiya nemisebenzi engekho emthethweni kuyabalwa!\n5. Amakhasi angu-1–2.',iv:"Ukulungiselela inhlolokhono 🎤\nUmbuzo: Ngitshele ngawe.\nIthiphu: Imizuzwana engu-30 — igama, indawo, amakhono.\n\nFika ngaphambi kwemizuzu engu-15, uphathe i-ID ne-CV. Bhala 'practice' ukuzilolonga.",pr:"Zilolonge: 'Ngitshele ngawe.' Thumela impendulo yakho.",fb:'👍 Impendulo enhle! Engeza isibonelo esisodwa sangempela.',vn:'🎙️ Kutholwe i-voice note (0:12).',edus:['Ibanga 10/11','I-Matric','Isitifiketi/TVET','Iziqu'],eh:'Ngiyidemo — sicela uthinte inkinobho ngezansi 🙂'},
+xh:{n:'isiXhosa',hi:'Molo! 👋 NdinguKaziAI, umqeqeshi wakho womsebenzi. Masikufumanele umsebenzi. Ngubani igama lakho?',age:n=>`Ndiyavuya ukukwazi, ${n}! Uneminyaka emingaphi?`,loc:'Uhlala kweyiphi idolophu okanye indawo?',edu:'Yeyiphi imfundo yakho ephezulu?',sk:'Zeziphi izakhono okanye amava onawo? (umz. ukuthengisa, ukuqhuba, ukucoca, iikhompyutha)',done:'Kulungile, iprofayile yakho igciniwe ✅ Ufuna ukwenza ntoni?',menu:['🔎 Imisebenzi','📄 Iingcebiso ze-CV','🎤 Ukulungiselela udliwanondlebe','🔄 Qala kwakhona'],jobs:'Nantsi imisebenzi ekulungeleyo (IMIZEKELO YEMISEBENZI — idemo kuphela):',cv:'Iingcebiso ze-CV:\n1. Igama, umnxeba nendawo phezulu.\n2. Imigca emi-2 ngawe.\n3. Izakhono kuqala.\n4. Ukuvolontiya kuyabalwa!\n5. Amaphepha a-1–2.',iv:"Ukulungiselela udliwanondlebe 🎤\nUmbuzo: Ndixelele ngawe.\nIngcebiso: Imizuzwana engama-30.\n\nFika imizuzu eli-15 kwangethuba, uphathe i-ID ne-CV. Bhala 'practice'.",pr:"Ziqhelanise: 'Ndixelele ngawe.' Thumela impendulo yakho.",fb:'👍 Impendulo entle! Yongeza umzekelo omnye.',vn:'🎙️ I-voice note ifunyenwe (0:12).',edus:['Ibanga 10/11','I-Matric','Isatifikethi/TVET','Isidanga'],eh:'Ndiyidemo — nceda ucofe iqhosha ngezantsi 🙂'},
+nso:{n:'Sepedi',hi:'Dumela! 👋 Ke nna KaziAI, mokatiši wa gago wa mošomo. A re go hwetšetše mošomo. Leina la gago ke mang?',age:n=>`Ke thabela go go tseba, ${n}! O na le mengwaga e mekae?`,loc:'O dula toropong goba lefelong lefe?',edu:'Thuto ya gago ya godimo ke efe?',sk:'O na le bokgoni goba maitemogelo afe? (mohl. go rekiša, go otlela, go hlwekiša, dikhomphutha)',done:'Go lokile, profaele ya gago e bolokilwe ✅ O nyaka go dira eng?',menu:['🔎 Mešomo','📄 Maele a CV','🎤 Boitokišetšo bja poledišano','🔄 Thoma gape'],jobs:'Mešomo ye e go swanelago (MEHLALA YA MEŠOMO — demo fela):',cv:'Maele a CV:\n1. Leina, mogala le lefelo godimo.\n2. Methaladi e 2 ka wena.\n3. Bokgoni pele.\n4. Go ithaopa go a bala!\n5. Matlakala a 1–2.',iv:"Boitokišetšo 🎤\nPotšišo: Mpotše ka wena.\nMaele: Metsotswana e 30.\n\nFihla metsotso e 15 pele, o swere ID le CV. Ngwala 'practice'.",pr:"Itlwaetše: 'Mpotše ka wena.' Romela karabo ya gago.",fb:'👍 Karabo ye botse! Oketša mohlala o tee.',vn:'🎙️ Voice note e amogetšwe (0:12).',edus:['Kreiti 10/11','Matric','Setifikeiti/TVET','Kgrata'],eh:'Ke demo — hle tobetša konopo ka tlase 🙂'},
+ss:{n:'siSwati',hi:'Sawubona! 👋 NginguKaziAI, umeluleki wakho wemsebenti. Asikutfolele umsebenti. Ngubani libito lakho?',age:n=>`Ngiyajabula kukwati, ${n}! Uneminyaka lemingakhi?`,loc:'Uhlala kuliphi dolobha noma kuyiphi indzawo?',edu:'Ngumuphi umfundvo wakho lophakeme?',sk:'Unawaphi emakhono noma lwati? (sib. kutsengisa, kushayela, kuhlanta, emakhompyutha)',done:'Kuhle, liphrofayili lakho seligciniwe ✅ Ufuna kwenta ini?',menu:['🔎 Imisebenti','📄 Emathiphu e-CV','🎤 Kulungiselela inhlolokhono','🔄 Cala kabusha'],jobs:'Nayi imisebenti lefanele wena (TIBONELO TEMISEBENTI — demo kuphela):',cv:'Emathiphu e-CV:\n1. Libito, lucingo nendzawo etulu.\n2. Imigca lemi-2 ngawe.\n3. Emakhono kucala.\n4. Kutinikela kuyabalwa!\n5. Emakhasi la-1–2.',iv:"Kulungiselela 🎤\nUmbuto: Ngitjele ngawe.\nThiphu: Imizuzwana lengu-30.\n\nFika ngemizuzu lengu-15 ngaphambili, uphatse i-ID ne-CV. Bhala 'practice'.",pr:"Prakthiza: 'Ngitjele ngawe.' Tfumela imphendvulo yakho.",fb:'👍 Imphendvulo lenhle! Engeta sibonelo sinye.',vn:'🎙️ Voice note yemukelwe (0:12).',edus:['Libanga 10/11','Matric','Sitifiketi/TVET','Ziqu'],eh:'Ngiyidemo — sicela ucindzetele inkinobho lengentasi 🙂'}};const JOBS=[{t:'Retail Cashier',c:'Sample Supermarket, Soweto',p:'R4,800/m',k:['retail','cash','shop','sell','thengis','rek','tsengis']},{t:'Delivery Driver (Code 10)',c:'Sample Logistics, Midrand',p:'R6,500/m',k:['driv','otlel','shayel','qhub']},{t:'YES Programme Learnership — IT Support',c:'Sample Tech Partner, Johannesburg',p:'R4,500 stipend',k:['comput','khompyutha','khomphutha','khompyutha']},{t:'Office Cleaner',c:'Sample Facilities Co., Durban',p:'R4,200/m',k:['clean','hlanz','coc','hlwek','hlant']},{t:'ECD Assistant',c:'Sample Crèche, Polokwane',p:'R3,900/m',k:['child','care','kids']},{t:'Call Centre Agent (multilingual)',c:'Sample BPO, Cape Town',p:'R6,000/m',k:[]}];
+let lang='en',st='name',P={};const $=s=>document.querySelector(s),M=$('#msgs');
+function add(txt,who='bot',html){const d=document.createElement('div');d.className='m '+who;if(html)d.innerHTML=html;else d.textContent=txt;M.appendChild(d);M.scrollTop=1e9}
+function bot(t,q,h){setTimeout(()=>{add(t,'bot',h);quick(q||[])},450)}
+function quick(a){$('#quick').innerHTML='';a.forEach(x=>{const b=document.createElement('button');b.textContent=x;b.onclick=()=>send(x);$('#quick').appendChild(b)})}
+function show(v){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==v));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));scrollTo(0,0)}
+function start(l){lang=l;st='name';P={};M.innerHTML='';$('#sub').textContent='online · '+L[l].n;show('chat');bot(L[l].hi)}
+function send(x){x=x.trim();if(!x)return;add(x,'me');reply(x)}
+function reply(x){const T=L[lang],lx=x.toLowerCase();
+ if(st=='name'){P.name=x.split(' ')[0];st='age';return bot(T.age(P.name),['18','21','24','29'])}
+ if(st=='age'){st='loc';return bot(T.loc,['Soweto','Durban','Gqeberha','Polokwane'])}
+ if(st=='loc'){P.loc=x;st='edu';return bot(T.edu,T.edus)}
+ if(st=='edu'){st='sk';return bot(T.sk,['retail, cash','driving','computers','cleaning'])}
+ if(st=='sk'){P.sk=lx;st='menu';return bot(T.done,T.menu)}
+ if(st=='prac'){st='menu';return bot(T.fb,T.menu)}
+ const i=T.menu.findIndex(m=>m==x);
+ if(i==0||/job|msebenzi|msebenti|mešomo/.test(lx)){let j=JOBS.filter(j=>j.k.some(k=>P.sk.includes(k)));if(!j.length)j=JOBS;j=j.concat(JOBS.filter(a=>!j.includes(a))).slice(0,3);
+  return bot('',T.menu,T.jobs+j.map(j=>`<div class="job"><b>${j.t}</b> <span class="tag">SAMPLE</span><br>${j.c}<br>${j.p}</div>`).join(''))}
+ if(i==1||/cv/.test(lx))return bot(T.cv,T.menu);
+ if(i==2||/interview/.test(lx))return bot(T.iv,['practice',...T.menu]);
+ if(lx=='practice'){st='prac';return bot(T.pr)}
+ if(i==3)return start(lang);
+ bot(T.eh,T.menu)}
+Object.keys(L).forEach(k=>{const b=document.createElement('button');b.className='btn p';b.textContent=L[k].n;b.onclick=()=>start(k);$('#langs').appendChild(b)});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{if(b.dataset.v=='chat'&&!M.children.length)start(lang);else show(b.dataset.v)});
+$('#f').onsubmit=e=>{e.preventDefault();send($('#t').value);$('#t').value=''};
+$('#mic').onclick=()=>{add(L[lang].vn,'me');reply(st=='name'?'Thabo':st=='prac'?'x':'retail, cash')};
+[['isiZulu',38],['English',26],['isiXhosa',18],['Sepedi',12],['siSwati',6]].forEach(([a,b])=>$('#lt').innerHTML+=`<tr><td>${a}</td><td style="width:55%"><div class="bar"><i style="width:${b}%"></i></div></td><td>${b}%</td></tr>`);
+['Jan','Feb','Mar','Apr','May','Jun'].forEach((m,i)=>$('#ch').innerHTML+=`<div style="height:${[25,38,47,60,78,100][i]}%"><span>${m}</span></div>`);
+</script></body></html>
