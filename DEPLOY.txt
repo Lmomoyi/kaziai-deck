@@ -1,0 +1,39 @@
+KaziAI pitch deck — ready to publish (assembled 28 Nov 2026 SAST)
+
+Source: /workspace/kazi/kaziai-deck.html (the last published 15-slide deck,
+with founder video on slide 2 and product demo on slide 7). Asset paths were
+changed from ../kaziai-presentation/... to same-folder names so the site is
+self-contained. No claims or other content were changed.
+
+Matches the 10 Nov veiled-newsboy-ll7cj.ship.place drop:
+  founder-video.mp4   17,714,506 B  (from founder-video-web.mp4)
+  product-demo.mp4     3,227,319 B  (from kaziai-product-demo.mp4)
+  KaziAI-pitch-deck.pdf  /workspace/kaziai-presentation/KaziAI-pitch-deck-final.pdf
+  posters, /app/ demo snapshot, .nojekyll
+
+Intended durable host: GitHub Pages at https://lmomoyi.github.io/kaziai-deck/
+(public repo Lmomoyi/kaziai-deck).
+
+Blocked 28 Nov 2026: GitHub connector create_repository returned
+  403 Resource not accessible by integration
+The xAI GitHub plugin cannot create repos. cursor-github has no create-repo
+or push-files tool. ship.place only offers a non-expiring URL on paid Pro
+($4/mo) — do not pay. Netlify Drop unclaimed sites expire. No Render/Vercel
+CLI login is on the box. Do not put this site in Lmomoyi/kaziai-app (private
+product repo) or the Telegram/busy repos.
+
+To finish, Luvuyo should:
+  1. Open https://github.com/new
+  2. Repository name: kaziai-deck
+  3. Public, no README/gitignore/license (empty is fine)
+  4. Create the repository
+  5. If the GitHub (xAI) app asks for access to the new repo, grant it
+  6. Tell the Business Loans bot the repo is ready
+
+Then push this folder to main, keep .nojekyll, and enable GitHub Pages
+(Settings → Pages → Source: GitHub Actions, or Deploy from branch: main /).
+Live URL should be https://lmomoyi.github.io/kaziai-deck/
+
+Note: the PDF on slides 2 and 7 still prints the expired
+https://veiled-newsboy-ll7cj.ship.place/ URLs. Regenerate the PDF after the
+new URL is live if applications should show the new link.
